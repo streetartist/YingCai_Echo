@@ -1,0 +1,75 @@
+export enum Role {
+  MEMBER = 'MEMBER',
+  CLASS_OFFICER = 'CLASS_OFFICER',
+  ADMIN_L1 = 'ADMIN_L1',
+  ADMIN_L2 = 'ADMIN_L2',
+  SUPER_ADMIN = 'SUPER_ADMIN',
+}
+
+export enum ApprovalStatus {
+  PENDING = 'PENDING',
+  APPROVED = 'APPROVED',
+  REJECTED = 'REJECTED',
+}
+
+export enum ContentStatus {
+  DRAFT = 'DRAFT',
+  PENDING_REVIEW = 'PENDING_REVIEW',
+  PUBLISHED = 'PUBLISHED',
+  REJECTED = 'REJECTED',
+  ARCHIVED = 'ARCHIVED',
+}
+
+export enum DiaryStatus {
+  OPEN = 'OPEN',
+  CLOSED = 'CLOSED',
+  ARCHIVED = 'ARCHIVED',
+}
+
+export enum ActivityStatus {
+  OPEN = 'OPEN',
+  FULL = 'FULL',
+  CLOSED = 'CLOSED',
+  CANCELLED = 'CANCELLED',
+}
+
+export enum ActivityType {
+  MEAL = 'MEAL',
+  SPORT = 'SPORT',
+  RUNNING = 'RUNNING',
+  STUDY = 'STUDY',
+  OTHER = 'OTHER',
+}
+
+export enum RecommendationType {
+  PROBLEM = 'PROBLEM',
+  SONG = 'SONG',
+  QUOTE = 'QUOTE',
+}
+
+export enum LikeTargetType {
+  FLOOR = 'FLOOR',
+  TREE_HOLE = 'TREE_HOLE',
+  DISCUSSION = 'DISCUSSION',
+  ACTIVITY = 'ACTIVITY',
+}
+
+export enum CommentTargetType {
+  DIARY = 'DIARY',
+  TREE_HOLE = 'TREE_HOLE',
+  DISCUSSION = 'DISCUSSION',
+  ACTIVITY = 'ACTIVITY',
+}
+
+export enum AuditAction {
+  APPROVE_USER = 'APPROVE_USER',
+  REJECT_USER = 'REJECT_USER',
+  UPDATE_ROLE = 'UPDATE_ROLE',
+  BAN_USER = 'BAN_USER',
+  APPROVE_CONTENT = 'APPROVE_CONTENT',
+  REJECT_CONTENT = 'REJECT_CONTENT',
+  DELETE_CONTENT = 'DELETE_CONTENT',
+  VIEW_ANON_AUTHOR = 'VIEW_ANON_AUTHOR',
+  CLOSE_DIARY = 'CLOSE_DIARY',
+  REOPEN_DIARY = 'REOPEN_DIARY',
+}

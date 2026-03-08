@@ -1,0 +1,156 @@
+// subpackages/birthday/index.scss
+.bday-page {
+  min-height: 100vh;
+  background: #FFF9F9; // Soft blush background
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Segoe UI, Arial, Roboto, sans-serif;
+}
+
+.bday-header {
+  position: relative;
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+  padding: 120px 56px 80px;
+  color: #fff;
+  border-bottom-left-radius: 64px;
+  border-bottom-right-radius: 64px;
+  box-shadow: 0 16px 48px rgba(255, 107, 107, 0.2);
+  overflow: hidden;
+
+  &::before {
+    content: '🎂';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 240px;
+    opacity: 0.1;
+    transform: rotate(15deg);
+  }
+}
+
+.bday-title {
+  display: block;
+  font-size: 72px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.bday-subtitle {
+  display: block;
+  font-size: 30px;
+  opacity: 0.9;
+  font-weight: 500;
+  margin-top: 16px;
+}
+
+.bday-scroll {
+  height: calc(100vh - 280px);
+  padding: 40px 32px;
+}
+
+.bday-section {
+  margin-bottom: 56px;
+}
+
+.bday-section-title {
+  display: block;
+  font-size: 34px;
+  font-weight: 800;
+  color: #1C1C1E;
+  margin-bottom: 32px;
+  padding-left: 8px;
+  border-left: 8px solid #FF6B6B;
+}
+
+.bday-card {
+  background: #fff;
+  border-radius: 48px;
+  padding: 40px;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 12px 32px rgba(255, 107, 107, 0.05);
+  transition: transform 0.2s;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.bday-card--today {
+  background: linear-gradient(135deg, #FFF5F5 0%, #FFF9F0 100%);
+  border: 2px solid rgba(255, 107, 107, 0.15);
+  box-shadow: 0 24px 48px rgba(255, 107, 107, 0.12);
+  
+  .bday-name {
+    color: #FF6B6B;
+  }
+}
+
+.bday-card-left {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.bday-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 44px; // Squircle
+  box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+}
+
+.bday-avatar-placeholder {
+  width: 120px;
+  height: 120px;
+  border-radius: 44px;
+  background: linear-gradient(135deg, #FF6B6B, #FF9B9B);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 48px;
+  font-weight: 800;
+  flex-shrink: 0;
+  box-shadow: 0 12px 24px rgba(255, 107, 107, 0.2);
+}
+
+.bday-name {
+  display: block;
+  font-size: 36px;
+  font-weight: 800;
+  color: #1C1C1E;
+}
+
+.bday-days {
+  display: block;
+  font-size: 26px;
+  font-weight: 600;
+  color: #FF6B6B;
+  margin-top: 8px;
+  background: rgba(255, 107, 107, 0.08);
+  padding: 4px 20px;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+.bday-wish-btn {
+  background: #1C1C1E;
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
+  padding: 20px 48px;
+  border-radius: 40px;
+  flex-shrink: 0;
+  box-shadow: 0 12px 24px rgba(28, 28, 30, 0.15);
+  
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+.bday-state {
+  text-align: center;
+  padding: 160px 0;
+  color: #AEAEB2;
+  font-size: 30px;
+}

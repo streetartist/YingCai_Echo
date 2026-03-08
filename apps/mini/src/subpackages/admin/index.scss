@@ -1,0 +1,223 @@
+// subpackages/admin/index.scss
+.admin-page {
+  min-height: 100vh;
+  background: #F2F4F7;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Segoe UI, Arial, Roboto, sans-serif;
+
+  view, text, scroll-view {
+    box-sizing: border-box;
+  }
+}
+
+.admin-header {
+  background: #fff;
+  padding: 100px 48px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-title {
+  font-size: 56px;
+  font-weight: 800;
+  color: #1C1C1E;
+}
+
+.admin-tabs-wrap {
+  background: #fff;
+  border-bottom-left-radius: 56px;
+  border-bottom-right-radius: 56px;
+  box-shadow: 0 16px 40px rgba(149, 157, 165, 0.05);
+  padding-bottom: 32px;
+}
+
+.admin-tabs {
+  width: 100%;
+  white-space: nowrap;
+  padding: 0 32px;
+}
+
+.admin-tab {
+  display: inline-block;
+  padding: 20px 40px;
+  font-size: 28px;
+  font-weight: 600;
+  color: #8E8E93;
+  position: relative;
+  transition: all 0.2s;
+
+  &--active {
+    color: #4A72FF;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 40px;
+      right: 40px;
+      height: 6px;
+      background: #4A72FF;
+      border-radius: 3px;
+    }
+  }
+}
+
+.admin-scroll {
+  flex: 1;
+  height: 0; // Trigger flex fill
+}
+
+.admin-list-container {
+  padding: 40px 32px 100px;
+}
+
+// 搜索栏
+.admin-search-wrap {
+  margin-bottom: 32px;
+}
+
+.admin-search-bar {
+  background: #fff;
+  border-radius: 32px;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 8px 24px rgba(149, 157, 165, 0.05);
+}
+
+.admin-search-input {
+  flex: 1;
+  font-size: 28px;
+  color: #1C1C1E;
+}
+
+// 列表项卡片
+.admin-card {
+  background: #fff;
+  border-radius: 40px;
+  padding: 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 12px 32px rgba(149, 157, 165, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.admin-card-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.admin-card-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 28px; // Squircle
+  background: #F2F4F7;
+}
+
+.admin-card-info {
+  flex: 1;
+  overflow: hidden;
+}
+
+.admin-card-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1C1C1E;
+  display: block;
+}
+
+.admin-card-sub {
+  font-size: 24px;
+  color: #8E8E93;
+  margin-top: 4px;
+  display: block;
+}
+
+.admin-card-role {
+  font-size: 20px;
+  font-weight: 700;
+  background: rgba(74, 114, 255, 0.08);
+  color: #4A72FF;
+  padding: 6px 16px;
+  border-radius: 12px;
+}
+
+.admin-card-status {
+  font-size: 20px;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 12px;
+  
+  &--banned {
+    background: rgba(255, 59, 48, 0.08);
+    color: #FF3B30;
+  }
+  
+  &--active {
+    background: rgba(0, 196, 140, 0.08);
+    color: #00C48C;
+  }
+}
+
+.admin-card-actions {
+  display: flex;
+  gap: 20px;
+  padding-top: 24px;
+  border-top: 1px solid #F2F2F7;
+}
+
+.admin-btn {
+  flex: 1;
+  padding: 20px 0;
+  border-radius: 24px;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  transition: all 0.2s;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.admin-btn--approve {
+  background: #1C1C1E;
+  color: #fff;
+}
+
+.admin-btn--reject {
+  background: #F2F4F7;
+  color: #8E8E93;
+}
+
+.admin-btn--role {
+  background: rgba(74, 114, 255, 0.06);
+  color: #4A72FF;
+}
+
+.admin-btn--ban {
+  background: rgba(255, 59, 48, 0.06);
+  color: #FF3B30;
+}
+
+.admin-btn--delete {
+  background: #FF3B30;
+  color: #fff;
+}
+
+.admin-btn--unban {
+  background: rgba(0, 196, 140, 0.06);
+  color: #00C48C;
+}
+
+.admin-state {
+  text-align: center;
+  padding: 160px 64px;
+  color: #AEAEB2;
+  font-size: 30px;
+  line-height: 1.6;
+}

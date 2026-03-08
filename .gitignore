@@ -1,0 +1,73 @@
+# ── 依赖 ──────────────────────────────────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.js
+.pnpm-store/
+
+# ── 构建产物 ──────────────────────────────────────────────────────────────────
+dist/
+build/
+.dist/
+
+# ── 环境变量（含密钥，绝不提交）─────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+# 允许提交示例文件
+!.env.example
+
+# ── 日志 ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+npm-debug.log*
+pnpm-debug.log*
+
+# ── 编辑器 / IDE ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── 操作系统 ──────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Taro / 小程序 ─────────────────────────────────────────────────────────────
+apps/mini/dist/
+apps/mini/.temp/
+
+# ── Server ────────────────────────────────────────────────────────────────────
+# PM2
+ecosystem.config.js.bak
+
+# ── Flutter ───────────────────────────────────────────────────────────────────
+apps/flutter/.dart_tool/
+apps/flutter/.flutter-plugins
+apps/flutter/.flutter-plugins-dependencies
+apps/flutter/.packages
+apps/flutter/build/
+apps/flutter/pubspec.lock
+
+# Android
+apps/flutter/android/.gradle/
+apps/flutter/android/local.properties
+apps/flutter/android/key.properties
+apps/flutter/android/app/google-services.json
+apps/flutter/android/app/*.jks
+apps/flutter/android/app/*.keystore
+
+# iOS
+apps/flutter/ios/.symlinks/
+apps/flutter/ios/Flutter/flutter_export_environment.sh
+apps/flutter/ios/Flutter/Generated.xcconfig
+apps/flutter/ios/Pods/
+apps/flutter/ios/GoogleService-Info.plist
+
+# Flutter crash logs
+apps/flutter/*.log
+hs_err_pid*.log
+
+# ── 上传目录 ──────────────────────────────────────────────────────────────────
+uploads/
+public/uploads/

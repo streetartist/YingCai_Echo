@@ -1,0 +1,151 @@
+// subpackages/activity/index.scss
+.act-page {
+  min-height: 100vh;
+  background: #F2F4F7;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
+
+  view, text, scroll-view {
+    box-sizing: border-box;
+  }
+}
+
+.act-header {
+  position: relative;
+  background: #fff;
+  padding: 100px 48px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom-left-radius: 56px;
+  border-bottom-right-radius: 56px;
+  box-shadow: 0 16px 40px rgba(149, 157, 165, 0.05);
+  margin-bottom: 32px;
+}
+
+.act-title {
+  font-size: 56px;
+  font-weight: 800;
+  color: #1C1C1E;
+}
+
+.act-create-btn {
+  background: #FF6B35;
+  color: #fff;
+  padding: 16px 40px;
+  border-radius: 40px;
+  font-size: 28px;
+  font-weight: 600;
+  box-shadow: 0 12px 24px rgba(255, 107, 53, 0.2);
+}
+
+.act-scroll {
+  width: 100%;
+  height: calc(100vh - 220px);
+}
+
+.act-list-container {
+  padding: 0 32px 60px; // 统一侧边距
+}
+
+.act-card {
+  width: 100%; // 强制 100% 宽度
+  background: #fff;
+  border-radius: 40px;
+  margin-bottom: 32px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(149, 157, 165, 0.06);
+}
+
+.act-card-cover {
+  width: 100%;
+  height: 360px;
+  background: #EAEDF2;
+}
+
+.act-card-body {
+  padding: 32px;
+  position: relative;
+}
+
+.act-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.act-type-badge {
+  font-size: 22px;
+  font-weight: 700;
+  color: #FF6B35;
+  background: rgba(255, 107, 53, 0.08);
+  padding: 8px 20px;
+  border-radius: 12px;
+}
+
+.act-status {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.act-card-title {
+  display: block;
+  font-size: 36px;
+  font-weight: 800;
+  color: #1C1C1E;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.act-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.act-meta-item {
+  font-size: 26px;
+  color: #636366;
+}
+
+.act-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 28px;
+  border-top: 1px solid #F2F2F7;
+}
+
+.act-organizer {
+  font-size: 24px;
+  font-weight: 600;
+  color: #8E8E93;
+}
+
+.act-count {
+  font-size: 26px;
+  color: #FF6B35;
+  font-weight: 800;
+}
+
+.act-joined-badge {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  background: #00C48C;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  padding: 8px 20px;
+  border-radius: 24px;
+}
+
+.act-loading, .act-empty {
+  text-align: center;
+  padding: 120px 64px;
+  color: #AEAEB2;
+  font-size: 28px;
+}

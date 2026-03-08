@@ -1,0 +1,204 @@
+// pages/me/index.scss
+.me-page {
+  min-height: 100vh;
+  background: #F2F4F7;
+  padding-bottom: 40px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Segoe UI, Arial, Roboto, sans-serif;
+}
+
+// 登录引导状态
+.me-login-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 40px;
+  background: #ffffff;
+}
+
+.me-login-illustration {
+  width: 260px;
+  height: 260px;
+  background: linear-gradient(135deg, #F0F4FF, #E6EFFF);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 120px;
+  margin-bottom: 48px;
+  box-shadow: 0 24px 48px rgba(74, 114, 255, 0.08);
+}
+
+.me-login-title {
+  font-size: 48px;
+  font-weight: 800;
+  color: #1C1C1E;
+  margin-bottom: 16px;
+}
+
+.me-login-desc {
+  font-size: 30px;
+  color: #8E8E93;
+  margin-bottom: 72px;
+}
+
+.me-login-btn {
+  background: #1C1C1E;
+  color: #fff;
+  font-size: 34px;
+  font-weight: 600;
+  padding: 32px 112px;
+  border-radius: 64px;
+  box-shadow: 0 16px 32px rgba(28, 28, 30, 0.15);
+  transition: transform 0.2s;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+// 个人中心已登录
+.me-header {
+  position: relative;
+  background: #fff;
+  padding: 120px 48px 72px;
+  border-bottom-left-radius: 48px;
+  border-bottom-right-radius: 48px;
+  box-shadow: 0 16px 40px rgba(149, 157, 165, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 140px;
+    background: linear-gradient(135deg, rgba(74, 114, 255, 0.04) 0%, rgba(138, 43, 226, 0.04) 100%);
+    z-index: 0;
+  }
+}
+
+.me-avatar-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.me-avatar {
+  width: 176px;
+  height: 176px;
+  border-radius: 56px; // Squircle shape
+  box-shadow: 0 16px 32px rgba(74, 114, 255, 0.12);
+  background: #fff;
+}
+
+.me-avatar-placeholder {
+  width: 176px;
+  height: 176px;
+  border-radius: 56px;
+  background: linear-gradient(135deg, #4A72FF, #688CFF);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72px;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 16px 32px rgba(74, 114, 255, 0.2);
+}
+
+.me-info {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.me-name {
+  font-size: 52px;
+  font-weight: 800;
+  color: #1C1C1E;
+}
+
+.me-role-tag {
+  align-self: flex-start;
+  font-size: 24px;
+  font-weight: 600;
+  background: #F2F4F7;
+  color: #4A72FF;
+  padding: 10px 28px;
+  border-radius: 36px;
+}
+
+// 菜单区块
+.me-content {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.me-section {
+  background: #fff;
+  border-radius: 40px;
+  box-shadow: 0 12px 32px rgba(149, 157, 165, 0.05);
+  overflow: hidden;
+}
+
+.me-menu-item {
+  display: flex;
+  align-items: center;
+  padding: 36px 40px;
+  position: relative;
+  transition: background 0.2s;
+
+  &:active {
+    background: #F9FAFB;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 120px;
+    right: 40px;
+    height: 1px;
+    background: #F2F4F7;
+  }
+
+  &:last-child::after {
+    display: none;
+  }
+}
+
+.me-menu-icon-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 28px;
+}
+
+.me-menu-icon {
+  font-size: 36px;
+}
+
+.me-menu-label {
+  flex: 1;
+  font-size: 32px;
+  font-weight: 500;
+  color: #1C1C1E;
+}
+
+.me-menu-arrow {
+  font-size: 40px;
+  color: #C7C7CC;
+  font-weight: 300;
+}

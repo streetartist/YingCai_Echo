@@ -1,0 +1,121 @@
+// pages/home/index.scss
+.home-page {
+  min-height: 100vh;
+  background: #F2F4F7; // Soft, premium light gray background
+  padding-bottom: 40px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Segoe UI, Arial, Roboto, 'PingFang SC', 'miui', 'Hiragino Sans GB', 'Microsoft Yahei', sans-serif;
+}
+
+.home-header {
+  position: relative;
+  padding: 100px 48px 64px;
+  background: linear-gradient(135deg, #4A72FF 0%, #688CFF 100%);
+  border-bottom-left-radius: 48px;
+  border-bottom-right-radius: 48px;
+  box-shadow: 0 16px 40px rgba(74, 114, 255, 0.2);
+  overflow: hidden;
+
+  // Add decorative soft blobs
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -40px;
+    width: 240px;
+    height: 240px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    filter: blur(24px);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    left: -40px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    filter: blur(16px);
+  }
+}
+
+.home-greeting {
+  position: relative;
+  z-index: 1;
+  font-size: 36px;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.home-slogan-main {
+  position: relative;
+  z-index: 1;
+  font-size: 64px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 2px;
+  display: block;
+}
+
+.home-content {
+  margin-top: -32px;
+  position: relative;
+  z-index: 10;
+  padding: 0 32px;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.home-grid-item {
+  background: #fff;
+  border-radius: 36px;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-shadow: 0 12px 32px rgba(149, 157, 165, 0.08);
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+
+  &:active {
+    transform: scale(0.96);
+    box-shadow: 0 4px 16px rgba(149, 157, 165, 0.12);
+  }
+}
+
+.home-grid-icon-wrap {
+  width: 96px;
+  height: 96px;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.home-grid-icon {
+  font-size: 48px;
+}
+
+.home-grid-label {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1C1C1E;
+  margin-bottom: 12px;
+}
+
+.home-grid-desc {
+  font-size: 24px;
+  color: #8E8E93;
+  line-height: 1.4;
+  font-weight: 400;
+}

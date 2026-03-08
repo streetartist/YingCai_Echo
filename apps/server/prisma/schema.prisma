@@ -1,0 +1,459 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── 枚举 ─────────────────────────────────────────────────────
+
+enum Role {
+  MEMBER
+  CLASS_OFFICER
+  ADMIN_L1
+  ADMIN_L2
+  SUPER_ADMIN
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ContentStatus {
+  DRAFT
+  PENDING_REVIEW
+  PUBLISHED
+  REJECTED
+  ARCHIVED
+}
+
+enum DiaryStatus {
+  OPEN
+  CLOSED
+  ARCHIVED
+}
+
+enum ActivityStatus {
+  OPEN
+  FULL
+  CLOSED
+  CANCELLED
+}
+
+// ─── 用户与认证 ──────────────────────────────────────────────
+
+model User {
+  id             Int            @id @default(autoincrement())
+  openid         String?        @unique  // 微信登录（暂保留，待未来实现）
+  unionid        String?        @unique
+  username       String?        @unique  // 账号密码登录
+  passwordHash   String?                 // bcrypt hash
+  nickname       String
+  avatarUrl      String?
+  role           Role           @default(MEMBER)
+  approvalStatus ApprovalStatus @default(PENDING)
+  approvedBy     Int?
+  approvedAt     DateTime?
+  isActive       Boolean        @default(true)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  deletedAt      DateTime?
+
+  profile              UserProfile?
+  diaryThreads         ClassDiary[]          // 发起的日志主题
+  diaryFloors          DiaryFloor[]          // 参与写的楼层
+  treeHolePosts        TreeHolePost[]
+  comments             Comment[]
+  likes                Like[]
+  activities           ActivityParticipant[]
+  organizedActivities  Activity[]
+  birthdayWishes       BirthdayWish[]        @relation("WishSender")
+  receivedWishes       BirthdayWish[]        @relation("WishReceiver")
+  subscribeTokens      SubscribeToken[]
+  announcements        Announcement[]
+  auditLogs            AuditLog[]
+  discussions          Discussion[]
+  inviteCodesCreated   InviteCode[]          @relation("InviteCreator")
+  inviteCodeUsed       InviteCode?           @relation("InviteUser")
+  reports              Report[]              @relation("Reporter")
+  resolvedReports      Report[]              @relation("ReportResolver")
+  systemConfigsUpdated SystemConfig[]
+
+  @@map("users")
+}
+
+model UserProfile {
+  id          Int       @id @default(autoincrement())
+  userId      Int       @unique
+  realName    String?
+  studentId   String?
+  major       String?
+  bio         String?   @db.Text
+  birthday    DateTime?
+  hometown    String?
+  tags        String?   @db.Text // JSON: ["摄影", "篮球"]
+  socialLinks String?   @db.Text // JSON: {"github": "..."}
+  timeline    String?   @db.Text // JSON: [{title, date, description}]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user        User      @relation(fields: [userId], references: [id])
+
+  @@map("user_profiles")
+}
+
+// ─── 邀请码 ──────────────────────────────────────────────────
+
+model InviteCode {
+  id          Int       @id @default(autoincrement())
+  code        String    @unique
+  createdById Int
+  usedById    Int?      @unique  // 每个邀请码只能用一次
+  usedAt      DateTime?
+  expiresAt   DateTime?
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+
+  createdBy   User      @relation("InviteCreator", fields: [createdById], references: [id])
+  usedBy      User?     @relation("InviteUser", fields: [usedById], references: [id])
+
+  @@index([isActive, expiresAt])
+  @@map("invite_codes")
+}
+
+// ─── 举报 ────────────────────────────────────────────────────
+
+model Report {
+  id           Int       @id @default(autoincrement())
+  reporterId   Int
+  targetType   String    // "TREE_HOLE"|"DISCUSSION"|"ACTIVITY"|"COMMENT"|"DIARY_FLOOR"
+  targetId     Int
+  reason       String    // "SPAM"|"INAPPROPRIATE"|"HARASSMENT"|"OTHER"
+  description  String?   @db.Text
+  status       String    @default("PENDING") // "PENDING"|"RESOLVED"|"DISMISSED"
+  resolvedById Int?
+  resolvedAt   DateTime?
+  createdAt    DateTime  @default(now())
+
+  reporter     User      @relation("Reporter", fields: [reporterId], references: [id])
+  resolvedBy   User?     @relation("ReportResolver", fields: [resolvedById], references: [id])
+
+  @@index([status, createdAt(sort: Desc)])
+  @@map("reports")
+}
+
+// ─── 系统配置 ────────────────────────────────────────────────
+
+model SystemConfig {
+  id          Int      @id @default(autoincrement())
+  key         String   @unique
+  value       String   @db.Text
+  updatedById Int
+  updatedAt   DateTime @updatedAt
+
+  updatedBy   User     @relation(fields: [updatedById], references: [id])
+
+  @@map("system_configs")
+}
+
+// ─── 首页模块 ────────────────────────────────────────────────
+
+model Announcement {
+  id        Int           @id @default(autoincrement())
+  title     String
+  content   String        @db.Text
+  isPinned  Boolean       @default(false)
+  authorId  Int
+  status    ContentStatus @default(PUBLISHED)
+  expiresAt DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  deletedAt DateTime?
+
+  author    User          @relation(fields: [authorId], references: [id])
+
+  @@index([status, createdAt(sort: Desc)])
+  @@map("announcements")
+}
+
+model DailyRecommendation {
+  id        Int      @id @default(autoincrement())
+  date      DateTime @db.Date
+  type      String   // PROBLEM | SONG | QUOTE
+  title     String
+  content   String   @db.Text
+  sourceUrl String?
+  metadata  String?  @db.Text // JSON
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([date, type])
+  @@map("daily_recommendations")
+}
+
+// ─── 生日模块 ────────────────────────────────────────────────
+
+model BirthdayWish {
+  id          Int       @id @default(autoincrement())
+  senderId    Int
+  receiverId  Int
+  content     String    @db.Text
+  isAnonymous Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  deletedAt   DateTime?
+
+  sender      User      @relation("WishSender", fields: [senderId], references: [id])
+  receiver    User      @relation("WishReceiver", fields: [receiverId], references: [id])
+
+  @@index([receiverId, createdAt(sort: Desc)])
+  @@map("birthday_wishes")
+}
+
+model SubscribeToken {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  templateId String
+  count      Int      @default(1)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user       User     @relation(fields: [userId], references: [id])
+
+  @@unique([userId, templateId])
+  @@map("subscribe_tokens")
+}
+
+// ─── 班级文化模块 ────────────────────────────────────────────
+
+model ClassCulture {
+  id           Int       @id @default(autoincrement())
+  className    String
+  slogan       String?
+  emblemUrl    String?
+  flagUrl      String?
+  introduction String?   @db.Text
+  history      String?   @db.Text // JSON: [{year, title, desc}]
+  foundedAt    DateTime?
+  updatedAt    DateTime  @updatedAt
+
+  @@map("class_culture")
+}
+
+// ─── 班级日志模块（楼层共创）─────────────────────────────────
+
+model ClassDiary {
+  id             Int           @id @default(autoincrement())
+  creatorId      Int
+  title          String
+  description    String?       @db.Text
+  coverImage     String?
+  tags           String?       @db.Text // JSON array
+  status         DiaryStatus   @default(OPEN)
+  approvalStatus ContentStatus @default(PENDING_REVIEW)
+  floorCount     Int           @default(0)
+  viewCount      Int           @default(0)
+  publishedAt    DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  deletedAt      DateTime?
+
+  creator        User          @relation(fields: [creatorId], references: [id])
+  floors         DiaryFloor[]
+  comments       Comment[]     @relation("DiaryComments")
+
+  @@index([approvalStatus, createdAt(sort: Desc)])
+  @@map("class_diaries")
+}
+
+model DiaryFloor {
+  id          Int           @id @default(autoincrement())
+  diaryId     Int
+  authorId    Int
+  floorNumber Int?          // 审核通过后分配，PENDING 时为 null
+  content     String        @db.Text
+  imageUrls   String?       @db.Text // JSON array of MinIO keys
+  status      ContentStatus @default(PENDING_REVIEW)
+  publishedAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+
+  diary       ClassDiary    @relation(fields: [diaryId], references: [id])
+  author      User          @relation(fields: [authorId], references: [id])
+  likes       Like[]        @relation("FloorLikes")
+
+  @@index([diaryId, floorNumber])
+  @@index([diaryId, status])
+  @@index([authorId])
+  @@map("diary_floors")
+}
+
+// ─── 树洞模块 ────────────────────────────────────────────────
+
+model TreeHolePost {
+  id          Int           @id @default(autoincrement())
+  authorId    Int           // 数据库存真实作者，API 层匿名化
+  content     String        @db.Text
+  isAnonymous Boolean       @default(true)
+  status      ContentStatus @default(PENDING_REVIEW)
+  viewCount   Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+
+  author      User          @relation(fields: [authorId], references: [id])
+  comments    Comment[]     @relation("TreeHoleComments")
+  likes       Like[]        @relation("TreeHoleLikes")
+
+  @@index([status, createdAt(sort: Desc)])
+  @@map("tree_hole_posts")
+}
+
+// ─── 讨论区模块 ──────────────────────────────────────────────
+
+model Discussion {
+  id          Int           @id @default(autoincrement())
+  authorId    Int
+  title       String
+  content     String        @db.Text
+  tags        String?       @db.Text
+  status      ContentStatus @default(PENDING_REVIEW)
+  viewCount   Int           @default(0)
+  isPinned    Boolean       @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+
+  author      User          @relation(fields: [authorId], references: [id])
+  comments    Comment[]     @relation("DiscussionComments")
+  likes       Like[]        @relation("DiscussionLikes")
+
+  @@index([status, createdAt(sort: Desc)])
+  @@map("discussions")
+}
+
+// ─── 活动广场模块 ────────────────────────────────────────────
+
+model Activity {
+  id              Int                  @id @default(autoincrement())
+  organizerId     Int
+  title           String
+  description     String               @db.Text
+  coverImage      String?
+  type            String               // MEAL|SPORT|RUNNING|STUDY|OTHER
+  location        String?
+  startTime       DateTime
+  endTime         DateTime?
+  maxParticipants Int?
+  currentCount    Int                  @default(0)
+  status          ActivityStatus       @default(OPEN)
+  approvalStatus  ContentStatus        @default(PUBLISHED) // 活动直接发布，无需审核
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  deletedAt       DateTime?
+
+  organizer       User                 @relation(fields: [organizerId], references: [id])
+  participants    ActivityParticipant[]
+  comments        Comment[]            @relation("ActivityComments")
+  likes           Like[]               @relation("ActivityLikes")
+
+  @@index([approvalStatus, startTime])
+  @@map("activities")
+}
+
+model ActivityParticipant {
+  id         Int      @id @default(autoincrement())
+  activityId Int
+  userId     Int
+  joinedAt   DateTime @default(now())
+  status     String   @default("JOINED") // JOINED | CANCELLED
+
+  activity   Activity @relation(fields: [activityId], references: [id])
+  user       User     @relation(fields: [userId], references: [id])
+
+  @@unique([activityId, userId])
+  @@map("activity_participants")
+}
+
+// ─── 通用：评论 ──────────────────────────────────────────────
+
+model Comment {
+  id           Int           @id @default(autoincrement())
+  authorId     Int
+  content      String        @db.Text
+  isAnonymous  Boolean       @default(false)
+  parentId     Int?
+
+  targetType   String        // DIARY | TREE_HOLE | DISCUSSION | ACTIVITY
+  diaryId      Int?
+  treeHoleId   Int?
+  discussionId Int?
+  activityId   Int?
+
+  status       ContentStatus @default(PUBLISHED)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  deletedAt    DateTime?
+
+  author       User          @relation(fields: [authorId], references: [id])
+  parent       Comment?      @relation("CommentReplies", fields: [parentId], references: [id])
+  replies      Comment[]     @relation("CommentReplies")
+  diary        ClassDiary?   @relation("DiaryComments", fields: [diaryId], references: [id])
+  treeHole     TreeHolePost? @relation("TreeHoleComments", fields: [treeHoleId], references: [id])
+  discussion   Discussion?   @relation("DiscussionComments", fields: [discussionId], references: [id])
+  activity     Activity?     @relation("ActivityComments", fields: [activityId], references: [id])
+
+  @@index([targetType, diaryId])
+  @@index([targetType, treeHoleId])
+  @@index([targetType, discussionId])
+  @@index([targetType, activityId])
+  @@map("comments")
+}
+
+// ─── 通用：点赞 ──────────────────────────────────────────────
+
+model Like {
+  id           Int          @id @default(autoincrement())
+  userId       Int
+  targetType   String       // FLOOR | TREE_HOLE | DISCUSSION | ACTIVITY
+  floorId      Int?
+  treeHoleId   Int?
+  discussionId Int?
+  activityId   Int?
+  createdAt    DateTime     @default(now())
+
+  user         User         @relation(fields: [userId], references: [id])
+  floor        DiaryFloor?  @relation("FloorLikes", fields: [floorId], references: [id])
+  treeHole     TreeHolePost? @relation("TreeHoleLikes", fields: [treeHoleId], references: [id])
+  discussion   Discussion?  @relation("DiscussionLikes", fields: [discussionId], references: [id])
+  activity     Activity?    @relation("ActivityLikes", fields: [activityId], references: [id])
+
+  @@unique([userId, targetType, floorId])
+  @@unique([userId, targetType, treeHoleId])
+  @@unique([userId, targetType, discussionId])
+  @@unique([userId, targetType, activityId])
+  @@map("likes")
+}
+
+// ─── 审核日志 ────────────────────────────────────────────────
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  operatorId Int
+  action     String   // AuditAction enum values
+  targetType String
+  targetId   Int
+  reason     String?
+  metadata   String?  @db.Text // JSON
+  createdAt  DateTime @default(now())
+
+  operator   User     @relation(fields: [operatorId], references: [id])
+
+  @@index([operatorId, createdAt(sort: Desc)])
+  @@map("audit_logs")
+}

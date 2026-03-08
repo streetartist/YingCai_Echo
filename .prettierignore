@@ -1,0 +1,6 @@
+node_modules
+dist
+build
+apps/mini/dist
+apps/server/prisma/migrations
+pnpm-lock.yaml

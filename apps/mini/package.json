@@ -1,0 +1,44 @@
+{
+  "name": "@yingcai/mini",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "taro build --type weapp --watch",
+    "build:weapp": "taro build --type weapp",
+    "lint": "eslint src/**/*.{ts,tsx}"
+  },
+  "dependencies": {
+    "@babel/plugin-transform-class-properties": "^7.28.6",
+    "@babel/plugin-transform-private-methods": "^7.28.6",
+    "@babel/plugin-transform-private-property-in-object": "^7.28.6",
+    "@babel/plugin-transform-react-jsx": "^7.28.6",
+    "@babel/preset-env": "^7.29.0",
+    "@babel/preset-react": "^7.28.5",
+    "@babel/preset-typescript": "^7.28.5",
+    "@nutui/nutui-react-taro": "^2.7.0",
+    "@tanstack/react-query": "^4.43.0",
+    "@tarojs/components": "4.1.11",
+    "@tarojs/plugin-framework-react": "4.1.11",
+    "@tarojs/react": "4.1.11",
+    "@tarojs/runtime": "4.1.11",
+    "@tarojs/taro": "4.1.11",
+    "@yingcai/shared-types": "workspace:*",
+    "dayjs": "^1.11.13",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "zustand": "^4.5.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.24.0",
+    "@tarojs/cli": "4.1.11",
+    "@tarojs/helper": "4.1.11",
+    "@tarojs/plugin-html": "4.1.11",
+    "@tarojs/plugin-platform-weapp": "4.1.11",
+    "@tarojs/service": "4.1.11",
+    "@tarojs/webpack5-runner": "4.1.11",
+    "@types/react": "^18.3.0",
+    "babel-preset-taro": "4.1.11",
+    "sass": "^1.77.0",
+    "typescript": "^5.5.0",
+    "webpack": "^5.91.0"
+  }
+}
